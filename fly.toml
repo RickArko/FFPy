@@ -22,9 +22,12 @@ primary_region = "iad"
 [http_service]
   internal_port = 8000
   force_https = true
-  auto_stop_machines = "off"
+  # Suspend the Machine when no requests arrive and resume it on the next
+  # one. It is billed only while running. Resuming takes about 2 seconds;
+  # "stop" bills the same but the next request waits ~16 seconds for a boot.
+  auto_stop_machines = "suspend"
   auto_start_machines = true
-  min_machines_running = 1
+  min_machines_running = 0
   processes = ["app"]
 
 [[mounts]]
